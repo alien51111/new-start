@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --space-black: #0a0a0f;
+  --cosmic-purple: #6366f1;
+  --nebula-blue: #3b82f6;
+  --star-white: #f8fafc;
+  --dark-purple: #4c1d95;
+  --electric-blue: #06b6d4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--space-black);
+  --color-foreground: var(--star-white);
+  --color-primary: var(--cosmic-purple);
+  --color-secondary: var(--nebula-blue);
+  --color-accent: var(--electric-blue);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, var(--space-black) 0%, #1e1b4b 50%, var(--dark-purple) 100%);
+  background-attachment: fixed;
+  color: var(--star-white);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Add cosmic background effects */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, var(--star-white), transparent),
+    radial-gradient(2px 2px at 40px 70px, var(--cosmic-purple), transparent),
+    radial-gradient(1px 1px at 90px 40px, var(--nebula-blue), transparent),
+    radial-gradient(1px 1px at 130px 80px, var(--electric-blue), transparent),
+    radial-gradient(2px 2px at 160px 30px, var(--star-white), transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.8; }
+}
+
+/* Custom scrollbar for space theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--space-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cosmic-purple), var(--nebula-blue));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--electric-blue), var(--cosmic-purple));
 }
